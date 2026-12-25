@@ -1,0 +1,7 @@
+{{- if .Params.math }}
+<link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">
+<style>
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.2em 0; }
+  .katex { font-size: 1.05em; }
+</style>
+{{- end }}

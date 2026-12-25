@@ -1,5 +1,6 @@
-baseURL = "baseURL = "https://g0g0g00se.github.io/"
+baseURL = "https://g0g0g00se.github.io/"
 locale = "zh-cn"
+defaultContentLanguage = "zh"
 title = "我的笔记博客"
 theme = "PaperMod"
 
@@ -7,16 +8,23 @@ theme = "PaperMod"
 [params]
   defaultTheme = "auto"
   ShowReadingTime = true
+  ShowWordCount = true
   ShowShareButtons = true
   ShowPostNavLinks = true
   ShowBreadCrumbs = true
   ShowCodeCopyButtons = true
+  ShowToc = true
+  TocOpen = false
   ShowRssButtonInSectionTermList = true
   ShowFullTextinRSS = true
 
   [params.homeInfoParams]
     Title = "欢迎来到我的笔记博客"
     Content = "这里记录我的学习笔记和技术折腾日常。"
+
+  [params.assets]
+    disableHLJS = true
+    disableFingerprinting = false
 
 # 顶部导航栏
 [[menu.main]]
@@ -41,8 +49,15 @@ theme = "PaperMod"
 [outputs]
   home = ["HTML", "RSS", "JSON"]
 
-# 归档页配置
-[params.assets]
-  disableHLJS = true
-  disableFingerprinting = false
-  favicon = ""
+# 数学公式：让 Goldmark 原样透传 $...$ / $$...$$，交给 KaTeX 渲染
+[markup]
+  [markup.goldmark.extensions.passthrough]
+    enable = true
+    [markup.goldmark.extensions.passthrough.delimiters]
+      block = [['$$', '$$'], ['\[', '\]']]
+      inline = [['$', '$'], ['\(', '\)']]
+  [markup.highlight]
+    noClasses = false
+  # Obsidian 笔记里单换行即断行，这里保持一致
+  [markup.goldmark.renderer]
+    hardWraps = true

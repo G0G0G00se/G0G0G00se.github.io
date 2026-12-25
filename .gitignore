@@ -1,0 +1,10 @@
+# Hugo 构建产物（由 GitHub Actions 生成，不入库）
+/public/
+/resources/_gen/
+
+# Hugo 锁文件
+.hugo_build.lock
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
