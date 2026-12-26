@@ -1,5 +1,23 @@
 {{- if .Params.math }}
 <link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">
+<script defer src="{{ "katex/katex.min.js" | relURL }}"></script>
+<script defer src="{{ "katex/auto-render.min.js" | relURL }}"></script>
+<script>
+  // 放在 head 而非 extend_footer：PaperMod 对 footer.html 使用 partialCached 且缓存键不含 math 参数，
+  // 会导致文章页命中无 KaTeX 脚本的缓存页脚。defer 脚本先于 DOMContentLoaded 执行，顺序有保障。
+  document.addEventListener("DOMContentLoaded", function () {
+    if (typeof renderMathInElement !== "function") return;
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\[", right: "\\]", display: true },
+        { left: "$", right: "$", display: false },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  });
+</script>
 <style>
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.2em 0; }
   .katex { font-size: 1.05em; }
